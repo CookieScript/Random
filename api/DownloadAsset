@@ -1,0 +1,32 @@
+local Api = {
+    Directory = "",
+    Folders = {
+        Assets = "/assets",
+        Images = "/images",
+        Sounds = "/sounds",
+    },
+}
+
+function Api:UpdateDirectory(...)
+    self.Directory = (...)
+    return self
+end
+
+function Api:New(filetype, name, content)
+    local Folder = Api.Directory .. Api.Folders.Assets
+
+    if filetype == "Image" then
+        Folder = Folder .. Api.Folders.Images
+    elseif filetype == "Sound" then
+        Folder = Folder .. Api.Folders.Sounds
+    else
+        return
+    end
+
+    local Path = Folder .. "/" .. name
+    writefile(Path, content)
+
+    return getcustomasset(Path)
+end
+
+return Api
